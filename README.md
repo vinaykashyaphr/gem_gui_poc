@@ -1,96 +1,90 @@
-# Gem pattern packing tool
+# Gem pattern packing: user guide
 
-A desktop app that places round stones on tooth outlines and compares three packing methods. All inputs are entered in the app. All dimensions are in millimetres.
+This web app places round stones on tooth outlines and compares three packing methods. Open the link in any browser. Nothing needs to be installed. All dimensions are in millimetres.
 
-## Install
+The teeth in the demo are synthetic, and the constraint values are assumptions. Replace them with the real fitment rules.
 
-Python 3.10 or newer is needed.
+## Quick start
 
-```
-pip install -r requirements.txt
-python gem_gui.py
-```
+1. Open the app. If you see a "wake up" button, press it and wait a few seconds.
+2. Press **Run packing** in the left sidebar.
+3. Open the **Results** tab to see the comparison.
 
-Both `gem_gui.py` and `gem_core.py` must stay in the same folder.
+## The screen
 
-## Window overview
+- **Left sidebar**: the rules, the lattice search options, and the buttons for running and saving.
+- **Teeth tab**: where tooth outlines are viewed and edited.
+- **Results tab**: the image, tables and downloads.
 
-- **Toolbar**: Run (Ctrl+R), Cancel, Open project, Save project, Reset defaults, Export CSV, Export image.
-- **Left side**: the inputs, in two tabs: *Rules* and *Teeth*.
-- **Right side**: the outputs, in four tabs: *Outline*, *Result image*, *Result tables* and *Log*.
+## Sidebar
 
-## Step 1: Rules tab
+### Fitment rules (mm)
 
 | Field | Meaning |
 |---|---|
-| Standard stone diameter | Diameter of the main round stone. The hex lattice is built from it. |
-| Smaller stone sizes | Diameters used to fill leftover space, separated by commas. The largest that fits is used first. Values at or above the standard are ignored. |
+| Standard stone diameter | Diameter of the main round stone. The hex pattern is built from it. |
+| Smaller stone sizes | Smaller diameters used to fill leftover space, separated by commas. The largest that fits is used first. Values at or above the standard are ignored. |
 | Gap between stones | Minimum clear distance between two stones. |
 | Margin to outline | Minimum clear distance between a stone and the tooth edge. |
-| Search resolution | Cell size of the free-space search. Smaller is more exact but slower. It must be at most a tenth of the standard diameter. |
+| Search resolution | How finely free space is searched. Smaller is more exact but slower. |
 
-**Lattice search (method C)**
+Hover over the small question mark next to a field for a short tip.
+
+### Lattice search (C)
 
 | Field | Meaning |
 |---|---|
-| Also search lattice angle | Rotates the lattice from 0 to 60 degrees. Slower, and may pack better. |
-| Angle step | Degrees between tried angles. |
-| Offset grid | Lattice offsets tried per axis (grid x grid per angle). |
-| Candidates to fill | Number of best lattice candidates that receive the gap fill. |
+| Also search lattice angle | Also rotates the pattern from 0 to 60 degrees. Slower, and may pack better. |
+| Angle step (deg) | Degrees between tried angles. |
+| Offset grid | Number of pattern positions tried along each direction. |
+| Candidates to fill | Number of best patterns that receive the gap fill. |
 
-Hover over any field to see a short tip.
+### Buttons
 
-## Step 2: Teeth tab
+- **Run packing**: starts the calculation. A progress bar shows the current step.
+- **Save project**: downloads your rules and tooth outlines as a file.
+- **Open project** and **Load uploaded project**: choose a saved file, then press Load.
+- **Reset to defaults**: restores the demo rules and teeth.
 
-Each tooth is an outline made of vertices (X, Y), plus an optional corner radius.
+## Teeth tab
 
-- **Add tooth / Duplicate / Remove** manage the list.
-- **Name** must be unique.
-- **Corner radius** rounds every corner of the outline. Use 0 for sharp corners.
-- **Vertex table**: click a cell and type a number. Invalid text is reverted.
-- **Add vertex / Remove vertex** change the row count. Remove deletes the selected row.
-- **Paste from clipboard** replaces the vertices. It expects one `X Y` pair per line, with a dot as decimal sign and no header row. Copying two columns from Excel works.
+Each tooth is an outline made of corner points (vertices), plus an optional corner radius.
 
-Vertices describe the outline before rounding, in order around the shape (clockwise or counter-clockwise). The outline must not cross itself. The *Outline* tab shows the shape live: dots are numbered like the table rows, and the dashed line marks the limit that stones may not cross (the margin).
+- **Add tooth**, **Duplicate** and **Remove** manage the list. At least one tooth must stay.
+- **Tooth**: choose which tooth to edit.
+- **Name**: must be unique.
+- **Corner radius (mm)**: rounds every corner of the outline. Use 0 for sharp corners.
+- **Vertex table**: click a cell and type a number. Click the empty bottom row to add a vertex. To delete one, tick its row on the left and press the Delete key.
+- **Paste vertices from a spreadsheet**: open this section, paste one `X Y` pair per line (no header row, dot as decimal sign), then press **Replace vertices**. Copying two columns from Excel works.
 
-## Step 3: Run
+Enter the vertices in order around the shape, in either direction. The outline must not cross itself.
 
-Press **Run**. The inputs are checked first, and any problem is explained in a message box. A progress bar appears while packing. **Cancel** stops the run at the next safe point.
+The **outline preview** on the right updates as you edit. Dots are numbered like the table rows. The dashed line is the limit stones may not cross (the margin).
 
-## Step 4: Read the results
+## Results tab
 
-**Result image** shows the three methods for the chosen tooth (or all teeth), with white stones for standard and blue for smaller ones. The line above it names the best method.
+After a run, the top of the tab names the best method and the number of constraint violations.
+
+**Show** switches between all teeth and a single tooth. White circles are standard stones and blue circles are smaller ones. Hover over the image and use the expand button to see it larger.
 
 | Method | What it does |
 |---|---|
-| A anchored lattice | Hex lattice starting at one wall, stopping where the last whole stone fits. |
+| A anchored lattice | Hex pattern starting at one wall, stopping where the last whole stone fits. |
 | B + gap fill | A, then leftover space filled with smaller stones. |
-| C + lattice search | The lattice position (and optionally angle) is searched, then the same gap fill is applied. |
+| C + lattice search | The pattern position (and optionally angle) is searched, then the same gap fill is applied. |
 
-**Result tables**
+**Summary per method**: total stones, mean coverage, spread of coverage, worst bare hole and violations.
 
-- *Summary per method*: total stones, mean coverage, spread of coverage, worst bare hole, violations.
-- *Per tooth*: stones, standard and small counts, coverage %, largest bare hole, violations.
+**Per tooth**: stones, standard and small counts, coverage %, largest bare hole and violations.
 
-Coverage is the stone area as a percentage of the tooth area. Largest bare hole is the diameter of the biggest empty circle left. **Violations** counts stones that break the margin or gap. Every result is re-checked geometrically, and the value should be 0. Any other value is shown in red.
+- *Coverage* is the stone area as a percentage of the tooth area.
+- *Largest bare hole* is the diameter of the biggest empty circle left.
+- *Violations* counts stones that break the margin or gap rules. Every result is checked geometrically, and the value should be 0.
 
-## Saving and exporting
+**Download CSV** saves the per-tooth table. **Download image** saves a picture of all teeth and methods.
 
-- **Save / Open project** stores rules, search options and teeth in a `.json` file.
-- **Export CSV** writes the per-tooth table.
-- **Export image** writes a PNG of all teeth and methods. The chart toolbar also has its own save button.
+## Tips
 
-## Notes
-
-- The default values are assumptions, not the client's rules. Replace them with the real fitment rules.
-- The default *Irregular* tooth uses 40 vertices, so its numbers differ slightly from the earlier command-line script.
-- Very fine resolution on a large outline uses a lot of memory and time. Increase the resolution value if the app feels slow.
-- Method C with angle search is the slowest option. Raise the angle step or lower the grid for a quick check.
-
-## Files
-
-| File | Purpose |
-|---|---|
-| `gem_gui.py` | The app window. |
-| `gem_core.py` | Packing engine, checks and reporting. Can be used without the GUI. |
-| `requirements.txt` | Python packages needed. |
+- The first run after opening can take a few seconds longer.
+- Angle search is the slowest option. For a quick check, leave it off or use a small offset grid.
+- Edits stay while the page is open. Use **Save project** to keep them, because refreshing the page restores the demo teeth.
