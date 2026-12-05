@@ -1,0 +1,5 @@
+PySide6
+numpy
+scipy
+shapely>=2.0
+matplotlib

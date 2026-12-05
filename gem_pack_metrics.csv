@@ -1,0 +1,19 @@
+tooth,method,stones,standard,small,coverage_pct,largest_hole_mm,constraint_violations
+Central,A  anchored lattice,18,18,0,39.86,1.5,0
+Lateral,A  anchored lattice,10,10,0,32.99,1.597,0
+Canine,A  anchored lattice,14,14,0,37.59,1.782,0
+Premolar,A  anchored lattice,10,10,0,37.93,1.5,0
+Wide central,A  anchored lattice,25,25,0,46.89,1.5,0
+Irregular,A  anchored lattice,12,12,0,38.34,1.454,0
+Central,B  + gap fill,27,18,9,55.02,1.003,0
+Lateral,B  + gap fill,16,11,5,47.96,1.006,0
+Canine,B  + gap fill,22,15,7,53.86,0.979,0
+Premolar,B  + gap fill,15,10,5,51.27,0.888,0
+Wide central,B  + gap fill,34,25,9,57.7,0.751,0
+Irregular,B  + gap fill,20,12,8,54.75,0.711,0
+Central,C  + lattice search,27,23,4,55.07,0.96,0
+Lateral,C  + lattice search,18,14,4,53.31,0.9,0
+Canine,C  + lattice search,23,19,4,56.04,0.93,0
+Premolar,C  + lattice search,16,13,3,54.73,0.972,0
+Wide central,C  + lattice search,32,31,1,58.97,1.001,0
+Irregular,C  + lattice search,19,15,4,54.82,0.949,0
